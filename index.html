@@ -36,6 +36,7 @@
 <nav class="inhalt" aria-label="Inhalt" data-label-en="Contents">
   <ul>
     <li><a href="#spiel"><b>A</b> <span lang="de">Spiel und Download</span><span lang="en">Game and download</span></a></li>
+    <li><a href="#film"><span lang="de">Eröffnungsfilm</span><span lang="en">Opening film</span></a></li>
     <li><a href="#bilder"><b>B</b> <span lang="de">Bilder</span><span lang="en">Pictures</span></a></li>
     <li><a href="#installieren"><b>C</b> <span lang="de">Installieren</span><span lang="en">Installing</span></a></li>
     <li><a href="#rechner"><b>D</b> <span lang="de">Rechner</span><span lang="en">Computer</span></a></li>
@@ -59,6 +60,28 @@
         <p class="einleitung">SNOWMACHINE is a survival game for one to four people. It is January 2461: the war has been over for twenty-two years, but its machines are still running. You live with your family in a cabin in the Alps. It is thirty-one below outside, and there is firewood for twelve days. You look for wood, food and material, avoid the machines or fight them, and find out why they do not stop.</p>
         <p class="einleitung" data-wert="inhalt"></p>
         <p>This is an early version. It is made as a hobby and with the help of AI. It costs nothing.</p>
+      </div>
+    </div>
+
+    <div class="film" id="film" data-teile="8" data-teilgroesse="9000000" data-bytes="71915389" data-fassung="1aa565bc">
+      <h2><span lang="de">Der Eröffnungsfilm</span><span lang="en">The opening film</span></h2>
+      <div class="leinwand" id="film-leinwand">
+        <img src="bilder/film.jpg" width="1280" height="720"
+          alt="Standbild aus dem Film: Eine haushohe vierbeinige Maschine steht nachts im Regen auf verbrannter Erde."
+          data-alt-en="Still from the film: a four-legged machine as tall as a house stands on burnt ground in the rain at night.">
+      </div>
+      <div class="filmtext">
+      <div class="filmstart" id="film-start" hidden>
+        <button type="button" class="knopf" id="film-knopf"></button>
+        <p id="film-stand"></p>
+        <progress id="film-balken" value="0" max="100" aria-label="Film wird geladen" data-label-en="Loading the film" hidden></progress>
+      </div>
+      <p class="filmmeldung" id="film-meldung" role="status"></p>
+      <noscript><p>Für den Film braucht diese Seite JavaScript.<br>The film needs JavaScript.</p></noscript>
+      <p lang="de">Marga Thaler schreibt auf, wie der Krieg anfing und warum die Maschinen nicht aufhören. Sie spricht Deutsch, Untertitel gibt es auf Deutsch und Englisch.</p>
+      <p lang="en">Marga Thaler writes down how the war began and why the machines do not stop. She speaks German, with English subtitles.</p>
+      <p lang="de" class="klein">Der Film ist mit Blender und mit Hilfe von KI entstanden, Margas Stimme ist künstlich erzeugt. In der Version zum Herunterladen ist er noch nicht enthalten.</p>
+      <p lang="en" class="klein">The film was made in Blender with the help of AI, and Marga’s voice is synthetic. It is not part of the download version yet.</p>
       </div>
     </div>
 
@@ -355,8 +378,8 @@
 </section>
 
 <footer>
-  <p lang="de">Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besuche. Nur wenn du die Sprache umschaltest, merkt sich dein Browser die Wahl auf deinem Gerät. Im Netz liegen Seite und Spieldatei bei GitHub. GitHub sieht dabei wie jeder Anbieter deine IP-Adresse.</p>
-  <p lang="en">This page loads nothing from other servers, sets no cookies and does not count visits. Only when you switch the language does your browser remember the choice on your device. On the internet, the page and the game file are hosted by GitHub. Like any host, GitHub sees your IP address.</p>
+  <p lang="de">Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besuche. Nur wenn du die Sprache umschaltest, merkt sich dein Browser die Wahl auf deinem Gerät. Der Film wird erst geladen, wenn du darauf klickst. Im Netz liegen Seite, Film und Spieldatei bei GitHub. GitHub sieht dabei wie jeder Anbieter deine IP-Adresse.</p>
+  <p lang="en">This page loads nothing from other servers, sets no cookies and does not count visits. Only when you switch the language does your browser remember the choice on your device. The film is only loaded when you click it. On the internet, the page, the film and the game file are hosted by GitHub. Like any host, GitHub sees your IP address.</p>
   <p lang="de">SNOWMACHINE verwendet die Unreal® Engine. Unreal® ist eine Marke oder eingetragene Marke von Epic Games, Inc. in den USA und anderen Ländern. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. Alle Rechte vorbehalten.</p>
   <p lang="en">SNOWMACHINE uses the Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p>
 </footer>

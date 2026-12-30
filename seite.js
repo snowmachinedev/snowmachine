@@ -1,4 +1,5 @@
-/* Sprache umschalten und die Angaben aus download.js eintragen. Es wird nichts geladen und nichts gesendet. */
+/* Sprache umschalten, die Angaben aus download.js eintragen und den Eröffnungsfilm laden, aber erst nach einem Klick.
+   Gesendet wird nichts, und alles kommt aus dem Ordner dieser Seite. */
 (function () {
   "use strict";
 
@@ -107,11 +108,182 @@
       button.setAttribute("aria-pressed", String(button.getAttribute("data-sprache") === lang));
     });
     fill(lang);
+    if (film.show) { film.show(); film.speak(lang); }
     if (keep) {
       try { window.localStorage.setItem(KEY, lang); } catch (error) { /* gesperrter Speicher: dann gilt die Wahl nur bis zum Schließen */ }
     }
   }
 
+  /* Der Eröffnungsfilm liegt in Stücken unter film/, weil einzelne Dateien im Netz klein bleiben müssen.
+     Nach dem Klick werden sie nacheinander geladen und hier wieder zu einer MP4-Datei zusammengesetzt.
+     Anzahl und Größe trägt Tools/Film/eroeffnung_web.js in index.html ein. */
+  var film = {
+    de: {
+      play: "Film abspielen", go: "Weiter laden", stop: "Anhalten",
+      size: "Lädt {b} MB. Dauer 4:26 Minuten, mit Ton.",
+      loading: "{a} von {b} MB geladen", paused: "Angehalten bei {a} von {b} MB",
+      ready: "Der Film ist geladen. Drücke im Bild auf Abspielen.",
+      failed: "Der Film ließ sich nicht ganz laden. Prüfe deine Internetverbindung und drücke auf „Weiter laden“. Was schon da ist, bleibt erhalten.",
+      broken: "Dein Browser kann den Film nicht abspielen. Versuche es mit einem anderen Browser."
+    },
+    en: {
+      play: "Play the film", go: "Continue loading", stop: "Pause loading",
+      size: "Loads {b} MB. Length 4:26 minutes, with sound.",
+      loading: "{a} of {b} MB loaded", paused: "Paused at {a} of {b} MB",
+      ready: "The film is loaded. Press play in the picture.",
+      failed: "The film could not be loaded completely. Check your internet connection and press “Continue loading”. What is already loaded is kept.",
+      broken: "Your browser cannot play this film. Please try another browser."
+    },
+    state: "idle", message: "", parts: [], fresh: 0, run: 0, abort: null, video: null
+  };
+
+  function filmStart() {
+    var box = document.getElementById("film");
+    var stage = document.getElementById("film-leinwand");
+    var start = document.getElementById("film-start");
+    var button = document.getElementById("film-knopf");
+    var bar = document.getElementById("film-balken");
+    var count = Number(box.getAttribute("data-teile"));
+    var part = Number(box.getAttribute("data-teilgroesse"));
+    var total = Number(box.getAttribute("data-bytes"));
+    if (!count || !window.fetch || !window.Blob) { return; }
+
+    function mb(bytes, last) { return String(last ? Math.ceil(bytes / 1000000) : Math.floor(bytes / 1000000)); }
+    function loaded() { return film.parts.reduce(function (sum, piece) { return sum + piece.size; }, 0) + film.fresh; }
+
+    film.show = function () {
+      var word = film[root.lang] || film.de;
+      var state = film.state;
+      var line = state === "idle" ? word.size : state === "loading" ? word.loading : word.paused;
+      button.textContent = state === "idle" ? word.play : state === "loading" ? word.stop : word.go;
+      document.getElementById("film-stand").textContent = line.replace("{a}", mb(loaded(), false)).replace("{b}", mb(total, true));
+      document.getElementById("film-meldung").textContent = film.message ? word[film.message] : "";
+      bar.hidden = state === "idle";
+      bar.value = total ? 100 * loaded() / total : 0;
+      start.hidden = state === "done";
+      if (film.video) {
+        film.video.setAttribute("aria-label", root.lang === "en" ? "The opening film" : "Der Eröffnungsfilm");
+      }
+    };
+
+    function subtitles(lang) {
+      Array.prototype.forEach.call(film.video.textTracks, function (track) { track.mode = track.language === lang ? "showing" : "disabled"; });
+    }
+
+    /* Wer die Sprache der Seite umschaltet, bekommt auch die anderen Untertitel, außer sie sind im Film ausgeschaltet. */
+    film.speak = function (lang) {
+      if (!film.video) { return; }
+      var on = Array.prototype.some.call(film.video.textTracks, function (track) { return track.mode === "showing"; });
+      if (on) { subtitles(lang); }
+    };
+
+    /* Ein Stück laden. Es zählt nur, wenn es genau so groß ist, wie es sein soll. */
+    function load(number, signal) {
+      var want = number < count ? part : total - part * (count - 1);
+      var name = "film/teil_" + (number < 10 ? "0" : "") + number + ".bin?v=" + box.getAttribute("data-fassung");
+      film.fresh = 0;
+      return window.fetch(name, signal ? { signal: signal } : {}).then(function (answer) {
+        if (!answer.ok) { throw new Error("HTTP " + answer.status); }
+        if (!answer.body || !answer.body.getReader) { return answer.arrayBuffer().then(function (all) { return [all]; }); }
+        var reader = answer.body.getReader();
+        var chunks = [];
+        function next() {
+          return reader.read().then(function (step) {
+            if (step.done) { return chunks; }
+            chunks.push(step.value);
+            film.fresh += step.value.byteLength;
+            film.show();
+            return next();
+          });
+        }
+        return next();
+      }).then(function (chunks) {
+        var piece = new Blob(chunks);
+        if (piece.size !== want) { throw new Error("size " + piece.size); }
+        return piece;
+      });
+    }
+
+    function wait(ms) { return new Promise(function (go) { window.setTimeout(go, ms); }); }
+
+    /* Jedes Stück bekommt drei Versuche, erst dann erscheint die Meldung. */
+    function all(run, tries) {
+      if (run !== film.run) { return Promise.resolve(false); }
+      if (film.parts.length === count) { return Promise.resolve(true); }
+      return load(film.parts.length + 1, film.abort && film.abort.signal).then(function (piece) {
+        if (run !== film.run) { return false; }
+        film.parts.push(piece);
+        film.fresh = 0;
+        film.show();
+        return all(run, 1);
+      }, function (error) {
+        if (run !== film.run) { return false; }
+        film.fresh = 0;
+        film.show();
+        if (tries >= 3) { throw error; }
+        return wait(tries * 1500).then(function () { return all(run, tries + 1); });
+      });
+    }
+
+    function play() {
+      var video = document.createElement("video");
+      video.controls = true;
+      video.setAttribute("playsinline", "");
+      video.preload = "auto";
+      video.poster = "bilder/film.jpg";
+      [["de", "Deutsch"], ["en", "English"]].forEach(function (item) {
+        var track = document.createElement("track");
+        track.kind = "subtitles";
+        track.srclang = item[0];
+        track.label = item[1];
+        track.src = "film/untertitel_" + item[0] + ".vtt?v=" + box.getAttribute("data-fassung");
+        track.default = item[0] === root.lang;
+        video.appendChild(track);
+      });
+      video.addEventListener("error", function () { film.message = "broken"; film.show(); });
+      video.addEventListener("play", function () { if (film.message === "ready") { film.message = ""; film.show(); } });
+      video.src = window.URL.createObjectURL(new Blob(film.parts, { type: "video/mp4" }));
+      film.parts = [];
+      film.video = video;
+      film.state = "done";
+      var focused = document.activeElement === button;
+      stage.innerHTML = "";
+      stage.appendChild(video);
+      film.show();
+      /* Browser wählen beim Laden selbst Untertitel nach ihrer eigenen Sprache aus, dann stünden zwei Sprachen im Bild. */
+      subtitles(root.lang);
+      ["loadedmetadata", "canplay"].forEach(function (name) {
+        video.addEventListener(name, function once() { video.removeEventListener(name, once); subtitles(root.lang); });
+      });
+      if (focused) { video.focus(); }
+      /* Manche Browser starten Ton nicht von selbst, wenn der Klick schon länger her ist. */
+      var started = video.play();
+      if (started && started.catch) {
+        started.catch(function () { if (!film.message) { film.message = "ready"; film.show(); } });
+      }
+    }
+
+    button.addEventListener("click", function () {
+      film.message = "";
+      film.run += 1;
+      if (film.state === "loading") {
+        if (film.abort) { film.abort.abort(); }
+        film.fresh = 0;
+        film.state = "paused";
+        film.show();
+        return;
+      }
+      film.state = "loading";
+      film.abort = window.AbortController ? new AbortController() : null;
+      film.show();
+      all(film.run, 1).then(function (ready) { if (ready) { play(); } }, function () {
+        film.state = "paused";
+        film.message = "failed";
+        film.show();
+      });
+    });
+    film.show();
+  }
   function first() {
     /* Ein Link mit ?lang=en öffnet die Seite gleich auf Englisch. */
     var asked = /[?&]lang=(de|en)\b/.exec(window.location.search);
@@ -128,4 +300,5 @@
   });
   root.classList.add("mit-js");
   show(first(), false);
+  filmStart();
 })();
