@@ -10,18 +10,18 @@
   var words = {
     de: {
       title: "SNOWMACHINE für Windows 11 herunterladen",
-      button: "Herunterladen",
+      button: "Teil {n} herunterladen",
       offline: "Noch nicht online",
-      offlineNote: "Die Datei ist noch nicht im Netz. Sobald sie es ist, steht hier der Knopf zum Herunterladen.",
-      zip: "ZIP-Datei",
+      offlineNote: "Die beiden Dateien sind noch nicht im Netz. Sobald sie es sind, stehen hier zwei Knöpfe zum Herunterladen.",
+      zip: "ZIP-Datei {n} von {m}, Größe {s}",
       unknown: "noch offen"
     },
     en: {
       title: "Download SNOWMACHINE for Windows 11",
-      button: "Download",
+      button: "Download part {n}",
       offline: "Not online yet",
-      offlineNote: "The file is not on the internet yet. Once it is, the download button will appear here.",
-      zip: "ZIP file",
+      offlineNote: "The two files are not on the internet yet. Once they are, two download buttons will appear here.",
+      zip: "ZIP file {n} of {m}, size {s}",
       unknown: "not known yet"
     }
   };
@@ -54,43 +54,64 @@
     return value || "";
   }
 
-  /* Liegt die Seite auf GitHub Pages, gehört zu ihr die neueste Datei unter "Releases" desselben Projekts. */
-  function besideThisPage() {
+  /* Liegt die Seite auf GitHub Pages, gehören zu ihr die Dateien des neuesten Eintrags unter "Releases" desselben Projekts. */
+  function besideThisPage(name) {
     var owner = /^([a-z0-9-]+)\.github\.io$/i.exec(window.location.hostname);
-    if (!owner || !data.datei) { return ""; }
+    if (!owner || !name) { return ""; }
     var project = window.location.pathname.split("/")[1];
     if (!project || /\.html?$/i.test(project)) { project = window.location.hostname; }
-    return "https://github.com/" + owner[1] + "/" + project + "/releases/latest/download/" + encodeURIComponent(data.datei);
+    return "https://github.com/" + owner[1] + "/" + project + "/releases/latest/download/" + encodeURIComponent(name);
+  }
+
+  var parts = Array.isArray(data.dateien) ? data.dateien : [];
+
+  function address(part) {
+    var url = String(part.url || "").trim() || besideThisPage(part.datei);
+    /* Erlaubt sind Webadressen und Dateien neben dieser Seite, sonst nichts. */
+    return /^https?:\/\/\S+$/i.test(url) || !/[:\s]/.test(url) ? url : "";
+  }
+
+  function complete(part) {
+    return part.bytes > 0 && /^[0-9a-f]{64}$/i.test(part.sha256 || "") && address(part) !== "";
   }
 
   function fill(lang) {
     var word = words[lang];
-    var url = String(data.url || "").trim() || besideThisPage();
-    /* Erlaubt sind Webadressen und Dateien neben dieser Seite, sonst nichts. */
-    var online = url !== "" && (/^https?:\/\/\S+$/i.test(url) || !/[:\s]/.test(url));
+    /* Ein Teil allein nützt niemandem: Die Knöpfe kommen erst, wenn beide Teile vollständig eingetragen sind. */
+    var online = parts.length > 0 && parts.every(complete);
+    var all = parts.length > 0 && parts.every(function (part) { return part.bytes > 0; })
+      ? parts.reduce(function (sum, part) { return sum + part.bytes; }, 0) : 0;
+    /* Die ZIP-Dateien sind fast so groß wie das entpackte Spiel. Fehlt ihre Größe noch, wird damit geschätzt. */
+    var room = data.entpackt ? (all || data.entpackt) + data.entpackt : 0;
 
     put("version", pick(data.version, lang) || word.unknown);
     put("datum", date(data.datum, lang));
-    put("groesse", size(data.bytes, lang));
+    put("groesse", size(all, lang));
     put("entpackt", size(data.entpackt, lang));
-    put("platz", data.bytes && data.entpackt ? String(Math.ceil((data.bytes + data.entpackt) / 1073741824)) + " GB" : word.unknown);
-    put("datei", data.datei || word.unknown);
-    put("sha256", data.sha256 || word.unknown);
-    put("inhalt", pick(data.inhalt, lang));
-    put("befehl", "Get-FileHash .\\" + (data.datei || "Snowmachine.zip"));
+    put("platz", room ? String(Math.ceil(room / 1073741824)) + " GB" : word.unknown);
+    put("befehl", "Get-FileHash " + parts.map(function (part) { return ".\\" + part.datei; }).join(", ") + " | Format-List");
 
-    var link = document.getElementById("knopf");
-    var off = document.getElementById("knopf-aus");
-    link.hidden = !online;
-    off.hidden = online;
-    if (online) {
-      link.href = url;
-      link.textContent = word.button + " (" + word.zip + ", " + size(data.bytes, lang) + ")";
-    } else {
-      link.removeAttribute("href");
-      document.getElementById("knopf-aus-titel").textContent = word.offline;
-      document.getElementById("knopf-aus-text").textContent = word.offlineNote;
-    }
+    parts.forEach(function (part, index) {
+      var number = String(index + 1);
+      put("datei-" + number, part.datei || word.unknown);
+      put("groesse-" + number, size(part.bytes, lang));
+      put("sha256-" + number, part.sha256 || word.unknown);
+    });
+
+    each("[data-teil]", function (link) {
+      var number = link.getAttribute("data-teil");
+      var part = parts[Number(number) - 1];
+      link.hidden = !online || !part;
+      if (link.hidden) { link.removeAttribute("href"); return; }
+      link.href = address(part);
+      link.textContent = word.button.replace("{n}", number);
+      var line = document.createElement("span");
+      line.textContent = word.zip.replace("{n}", number).replace("{m}", String(parts.length)).replace("{s}", size(part.bytes, lang));
+      link.appendChild(line);
+    });
+    document.getElementById("knopf-aus").hidden = online;
+    document.getElementById("knopf-aus-titel").textContent = word.offline;
+    document.getElementById("knopf-aus-text").textContent = word.offlineNote;
   }
 
   function show(lang, keep) {
