@@ -106,21 +106,46 @@
     <div class="schein" id="download">
       <h2><span lang="de">Download für Windows 11</span><span lang="en">Download for Windows 11</span></h2>
       <div class="ausgabe">
-        <p class="beide" lang="de"><strong>Das Spiel besteht aus zwei ZIP-Dateien. Du brauchst beide.</strong> Mit nur einem Teil startet es nicht. Teil 1 und Teil 2 sind nur zwei Hälften des Downloads, keine Abschnitte der Geschichte: Nach dem Tutorial geht das Spiel von selbst in der Stadt weiter.</p>
-        <p class="beide" lang="en"><strong>The game comes as two ZIP files. You need both.</strong> It does not start with only one part. Part 1 and part 2 are only two halves of the download, not parts of the story: after the tutorial the game goes on in the city by itself.</p>
-        <a class="knopf" data-teil="1" rel="noopener" hidden></a>
-        <a class="knopf" data-teil="2" rel="noopener" hidden></a>
-        <p class="knopf-aus" id="knopf-aus" hidden><strong id="knopf-aus-titel"></strong><span id="knopf-aus-text"></span></p>
-        <noscript><p>Für die Download-Knöpfe braucht diese Seite JavaScript.<br>The download buttons need JavaScript.</p></noscript>
+        <a class="knopf" id="knopf-start" href="start/SNOWMACHINE_Launcher.exe" download>Download
+          <small><span lang="de">Startprogramm, eine kleine Datei</span><span lang="en">Launcher, one small file</span></small></a>
+        <p lang="de">Öffne die Datei und klicke dort auf „Download“. Ist das Spiel geladen, steht an derselben Stelle „Spielen“. Kommt später ein Update, lädt das Startprogramm nur, was neu ist.</p>
+        <p lang="en">Open the file and click “Download” in it. Once the game is loaded, the same button says “Play”. When there is an update later, the launcher only downloads what is new.</p>
       </div>
       <dl>
-        <div><dt><span lang="de">Version</span><span lang="en">Version</span></dt><dd data-wert="version">Dritte Version</dd></div>
+        <div><dt>Version</dt><dd data-wert="version">Dritte Version</dd></div>
         <div><dt><span lang="de">Datum</span><span lang="en">Date</span></dt><dd data-wert="datum">31.12.2026</dd></div>
-        <div><dt><span lang="de">Größe</span><span lang="en">Size</span></dt><dd><span lang="de">beide Teile </span><span lang="en">both parts </span><span data-wert="groesse"></span><br><span lang="de">entpackt </span><span lang="en">unpacked </span><span data-wert="entpackt"></span></dd></div>
-        <div><dt><span lang="de">Platz</span><span lang="en">Space</span></dt><dd><span lang="de">etwa </span><span lang="en">about </span><span data-wert="platz"></span><span lang="de"> frei zum Laden und Entpacken</span><span lang="en"> free for downloading and unpacking</span></dd></div>
-        <div><dt><span lang="de">Teil 1</span><span lang="en">Part 1</span></dt><dd><span data-wert="datei-1">Snowmachine_Dritte_Version_Teil_1.zip</span><br><span lang="de">Größe </span><span lang="en">Size </span><span data-wert="groesse-1"></span><br><span lang="de">Prüfsumme SHA-256</span><span lang="en">Checksum SHA-256</span><br><span class="summe" data-wert="sha256-1"></span></dd></div>
-        <div><dt><span lang="de">Teil 2</span><span lang="en">Part 2</span></dt><dd><span data-wert="datei-2">Snowmachine_Dritte_Version_Teil_2.zip</span><br><span lang="de">Größe </span><span lang="en">Size </span><span data-wert="groesse-2"></span><br><span lang="de">Prüfsumme SHA-256</span><span lang="en">Checksum SHA-256</span><br><span class="summe" data-wert="sha256-2"></span></dd></div>
+        <div><dt><span lang="de">Spiel</span><span lang="en">Game</span></dt><dd><span lang="de">lädt etwa </span><span lang="en">downloads about </span><span data-wert="laden">3,4 GB</span><br><span lang="de">belegt danach </span><span lang="en">then takes up </span><span data-wert="spiel">3,6 GB</span></dd></div>
+        <div data-nur="launcher" hidden><dt><span lang="de">Datei</span><span lang="en">File</span></dt><dd>SNOWMACHINE_Launcher.exe<br><span lang="de">Größe </span><span lang="en">Size </span><span data-wert="launcher-groesse"></span><br><span lang="de">Prüfsumme SHA-256</span><span lang="en">Checksum SHA-256</span><br><span class="summe" data-wert="launcher-sha256"></span></dd></div>
       </dl>
+      <details class="zip">
+        <summary><span lang="de">Ohne Startprogramm</span><span lang="en">Without the launcher</span></summary>
+        <div lang="de">
+          <p>Hier gibt es das Spiel auch als zwei ZIP-Dateien: <span data-wert="zip-version">Dritte Version</span> vom <span data-wert="zip-datum">31.12.2026</span>. Du brauchst beide. Updates musst du dir auf diesem Weg selbst holen, und zum Laden und Entpacken müssen etwa <span data-wert="zip-platz">7 GB</span> frei sein.</p>
+        </div>
+        <div lang="en">
+          <p>The game is also here as two ZIP files: <span data-wert="zip-version">Third version</span> of <span data-wert="zip-datum">31 December 2026</span>. You need both. This way you have to fetch updates yourself, and about <span data-wert="zip-platz">7 GB</span> must be free for downloading and unpacking.</p>
+        </div>
+        <ul class="teile">
+          <li><a data-teil="1" rel="noopener" href="https://github.com/snowmachinedev/snowmachine/releases/download/v3/Snowmachine_Dritte_Version_Teil_1.zip"><span lang="de">Teil 1 herunterladen</span><span lang="en">Download part 1</span></a><span class="angabe"><span data-wert="zip-groesse-1">1,6 GB</span>, <span lang="de">Prüfsumme</span><span lang="en">checksum</span> SHA-256<br><span class="summe" data-wert="zip-sha256-1">462f08a57e7b58ddb5a52cf83b226b983cd91b49b862f5336f9e14a4b0dfd117</span></span></li>
+          <li><a data-teil="2" rel="noopener" href="https://github.com/snowmachinedev/snowmachine/releases/download/v3/Snowmachine_Dritte_Version_Teil_2.zip"><span lang="de">Teil 2 herunterladen</span><span lang="en">Download part 2</span></a><span class="angabe"><span data-wert="zip-groesse-2">1,8 GB</span>, <span lang="de">Prüfsumme</span><span lang="en">checksum</span> SHA-256<br><span class="summe" data-wert="zip-sha256-2">39d58b4c0071f7d6a4001afb3cb2a1d00aec6590a08cee80b675306047fa4690</span></span></li>
+        </ul>
+        <ol class="schritte" lang="de">
+          <li><div><p>Lade beide Dateien. Öffne dann in ihrem Ordner die PowerShell (Rechtsklick auf eine freie Stelle, „In Terminal öffnen“) und gib ein:</p>
+            <code class="befehl" data-wert="befehl">Get-FileHash .\Snowmachine_Dritte_Version_Teil_1.zip, .\Snowmachine_Dritte_Version_Teil_2.zip | Format-List</code>
+            <p>Die zwei Werte hinter „Hash“ müssen dieselben sein wie die Prüfsummen hier. Ist einer anders, lade diese Datei neu.</p></div></li>
+          <li><div><p>Entpacke beide <strong>an denselben Ort</strong>: Rechtsklick, „Alle extrahieren“, den langen Pfad löschen und beide Male dasselbe schreiben, zum Beispiel <code class="ganz">C:\Spiele</code>. Will Windows die Ordner zusammenführen, sag Ja.</p></div></li>
+          <li><div><p>Öffne dort den Ordner <code>Snowmachine</code> und starte <code>Snowmachine.exe</code>. Das blaue Fenster, das dabei kommen kann, ist <a href="#windows">weiter unten</a> erklärt.</p></div></li>
+        </ol>
+        <ol class="schritte" lang="en">
+          <li><div><p>Download both files. Then open PowerShell in their folder (right-click an empty spot, “Open in Terminal”) and enter:</p>
+            <code class="befehl" data-wert="befehl">Get-FileHash .\Snowmachine_Dritte_Version_Teil_1.zip, .\Snowmachine_Dritte_Version_Teil_2.zip | Format-List</code>
+            <p>The two values next to “Hash” must be the same as the checksums here. If one differs, download that file again.</p></div></li>
+          <li><div><p>Unpack both <strong>into the same place</strong>: right-click, “Extract All”, delete the long path and type the same thing both times, for example <code class="ganz">C:\Games</code>. If Windows wants to merge the folders, say yes.</p></div></li>
+          <li><div><p>Open the folder <code>Snowmachine</code> there and start <code>Snowmachine.exe</code>. The blue window that may appear is explained <a href="#windows-en">further down</a>.</p></div></li>
+        </ol>
+        <p lang="de">Willst du später doch das Startprogramm nehmen, wähle darin diesen Ordner <code>Snowmachine</code> aus. Dann lädt es nur, was fehlt.</p>
+        <p lang="en">If you want to use the launcher later after all, choose this folder <code>Snowmachine</code> in it. It then only downloads what is missing.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -171,83 +196,83 @@
   <h2><b>C</b> <span lang="de">Installieren</span><span lang="en">Installing</span></h2>
   <div class="spalte">
     <div lang="de">
-      <p>Es gibt kein Installationsprogramm. Du lädst zwei ZIP-Dateien und entpackst <strong>beide an denselben Ort</strong>. Dort entsteht ein einziger Ordner, und darin startest du das Spiel.</p>
+      <p>Du lädst hier nur das Startprogramm. Es holt das Spiel, prüft jede Datei und hält es später aktuell. Administratorrechte und ein Konto brauchst du nicht.</p>
       <ol class="schritte">
-        <li><div><p><strong>Platz schaffen.</strong> Du brauchst etwa <span data-wert="platz"></span> frei. Hast du noch die zweite Version, lösche zuerst ihren Ordner <code>Snowmachine</code>, damit sich nichts vermischt.</p></div></li>
-        <li><div><p><strong>Beide Teile herunterladen.</strong> Erst Teil 1, dann Teil 2. Warte, bis beide ganz geladen sind. Der Browser warnt vielleicht, dass eine Datei selten geladen wird. Dann musst du sie ausdrücklich behalten. Am Ende liegen im Ordner „Downloads“ diese zwei Dateien:</p>
-          <p><code data-wert="datei-1">Snowmachine_Dritte_Version_Teil_1.zip</code><br><code data-wert="datei-2">Snowmachine_Dritte_Version_Teil_2.zip</code></p></div></li>
-        <li><div><p><strong>Prüfsummen vergleichen.</strong> So siehst du, ob beide Dateien vollständig sind und zu dieser Seite gehören. Öffne im Ordner mit den ZIP-Dateien die PowerShell (Rechtsklick auf eine freie Stelle, „In Terminal öffnen“), kopiere diese Zeile hinein und drücke die Eingabetaste:</p>
-          <code class="befehl" data-wert="befehl"></code>
-          <p>Nach kurzer Zeit stehen dort zwei lange Werte hinter „Hash“, zuerst der von Teil 1, dann der von Teil 2. Sie müssen dieselben sein wie die Prüfsummen <a href="#download">oben beim Download</a>. Groß- und Kleinschreibung ist egal. Ist ein Wert anders, lösche diese Datei und lade sie neu. Starte das Spiel vorher nicht.</p></div></li>
-        <li><div><p><strong>Teil 1 entpacken.</strong> Rechtsklick auf die Datei mit <code>Teil_1</code>, dann „Alle extrahieren“. Im Fenster steht schon ein langer Pfad. Lösche ihn ganz und schreibe stattdessen:</p>
-          <code class="befehl">C:\Spiele</code>
-          <p>Dann „Extrahieren“ und warten, bis es fertig ist. Du kannst auch einen anderen Ordner nehmen, aber dann bei beiden Teilen denselben.</p></div></li>
-        <li><div><p><strong>Teil 2 an denselben Ort entpacken.</strong> Rechtsklick auf die Datei mit <code>Teil_2</code>, „Alle extrahieren“, den langen Pfad löschen und wieder genau das schreiben:</p>
-          <code class="befehl">C:\Spiele</code>
-          <p>Die Dateien von Teil 2 kommen in den Ordner <code>Snowmachine</code>, der von Teil 1 schon da ist. Fragt Windows, ob die Ordner zusammengeführt werden sollen, sag Ja. Du musst nichts verschieben.</p></div></li>
-        <li><div><p><strong>Nachsehen.</strong> Öffne <code>C:\Spiele</code>. Dort liegt jetzt nur ein Ordner, er heißt <code>Snowmachine</code>. Rechtsklick darauf, „Eigenschaften“: Die Größe muss etwa <span data-wert="entpackt"></span> sein. Ist sie viel kleiner, fehlt ein Teil.</p></div></li>
-        <li><div><p><strong>Starten.</strong> Öffne den Ordner <code>Snowmachine</code> und darin <code>Snowmachine.exe</code>. Windows zeigt oft nur den Namen „Snowmachine“, in der Spalte „Typ“ steht dann „Anwendung“. Daneben liegt noch ein Ordner, der genauso heißt. Den musst du nicht öffnen, aber lösche ihn nicht. Kommt ein blaues Fenster, lies den Abschnitt darunter. Der erste Start dauert länger. Das Spiel fragt nach der Sprache und schlägt eine Grafikstufe vor.</p>
-          <p>Läuft es, kannst du die beiden ZIP-Dateien löschen.</p></div></li>
+        <li><div><p><strong>Startprogramm laden.</strong> Klicke oben auf <a href="#download">Download</a>. Der Browser warnt vielleicht, dass die Datei selten geladen wird. Das stimmt, sie ist neu. Dann musst du sie ausdrücklich behalten.</p></div></li>
+        <li><div><p><strong>Öffnen.</strong> Öffne <code>SNOWMACHINE_Launcher.exe</code> im Ordner „Downloads“. Kommt ein blaues Fenster, lies zuerst den Abschnitt darunter.</p></div></li>
+        <li><div><p><strong>Auf „Download“ klicken.</strong> Das Startprogramm schlägt einen Ordner vor, du kannst auch einen anderen wählen. Dann lädt es etwa <span data-wert="laden">3,4 GB</span>. Du kannst es anhalten oder schließen, beim nächsten Mal lädt es dort weiter.</p></div></li>
+        <li><div><p><strong>Auf „Spielen“ klicken.</strong> Das Spiel öffnet sich, der erste Start dauert länger. Später öffnest du SNOWMACHINE über das Zeichen auf dem Desktop oder im Startmenü.</p></div></li>
       </ol>
 
-      <div class="warnung">
+      <div class="warnung" id="windows">
         <h3>Das blaue Fenster von Windows</h3>
-        <p>Beim ersten Start meldet Windows wahrscheinlich „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass das Spiel nicht signiert ist. Eine Signatur kostet Geld und weist den Herausgeber aus, dieses Hobbyprojekt hat keine. Windows sagt damit nicht, dass die Datei schädlich ist, aber auch nicht, dass sie harmlos ist.</p>
-        <p>Mach nur weiter, wenn du beide Dateien selbst von dieser Seite geladen hast und beide Prüfsummen stimmen. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</p>
-        <p>Auf manchen Rechnern sperrt die „Intelligente App-Steuerung“ das Spiel ganz, ohne Knopf zum Fortfahren. Schalte sie dafür nicht ab. Auf diesem Rechner läuft das Spiel dann nicht.</p>
+        <p>Beim ersten Öffnen meldet Windows wahrscheinlich „Der Computer wurde durch Windows geschützt“ und nennt den Herausgeber unbekannt. Das liegt daran, dass das Startprogramm nicht signiert ist. Eine Signatur kostet Geld und weist den Herausgeber aus, dieses Hobbyprojekt hat keine. Windows sagt damit nicht, dass die Datei schädlich ist, aber auch nicht, dass sie harmlos ist. Auch das Spiel selbst ist nicht signiert.</p>
+        <p>Mach nur weiter, wenn du die Datei selbst von dieser Seite geladen hast. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</p>
+        <div data-nur="launcher" hidden>
+          <p>Du kannst vorher prüfen, ob es genau die Datei von dieser Seite ist. Öffne im Ordner „Downloads“ die PowerShell (Rechtsklick auf eine freie Stelle, „In Terminal öffnen“) und gib ein:</p>
+          <code class="befehl">Get-FileHash .\SNOWMACHINE_Launcher.exe | Format-List</code>
+          <p>Der Wert hinter „Hash“ muss derselbe sein wie die Prüfsumme <a href="#download">oben beim Download</a>. Groß- und Kleinschreibung ist egal. Ist er anders, öffne die Datei nicht und lade sie neu.</p>
+        </div>
+        <p>Auf manchen Rechnern sperrt die „Intelligente App-Steuerung“ das Startprogramm oder das Spiel ganz, ohne Knopf zum Fortfahren. Schalte sie dafür nicht ab, und auch deinen Virenschutz nicht. Auf diesem Rechner läuft das Spiel dann nicht.</p>
       </div>
 
-      <h3>Wenn es nicht startet</h3>
+      <h3>Updates</h3>
+      <p>Das Startprogramm sieht beim Öffnen nach, ob es eine neue Version gibt. Dann steht auf dem Knopf „Update“, und die Größe steht dabei. Geladen wird nur, was sich geändert hat, nicht das ganze Spiel. Wie viel das ist, hängt vom Update ab. Ohne Internet kannst du spielen, was schon da ist.</p>
+
+      <h3>Platz</h3>
+      <p>Das Spiel belegt <span data-wert="spiel">3,6 GB</span>. Ein Update kann für kurze Zeit noch einmal bis zu so viel brauchen, weil die neuen Dateien erst fertig geprüft sein müssen, bevor sie die alten ersetzen. Das Startprogramm prüft vorher, ob der Platz reicht.</p>
+      <p>Hast du das Spiel schon aus den zwei ZIP-Dateien, wähle im Startprogramm den Ordner <code>Snowmachine</code>, in dem <code>Snowmachine.exe</code> liegt. Dann lädt es nur, was fehlt.</p>
+
+      <h3>Wenn es nicht klappt</h3>
       <ul class="strich">
-        <li>Du siehst zwei Ordner, deren Namen auf <code>Teil_1</code> und <code>Teil_2</code> enden? Dann hat Windows jeden Teil für sich entpackt. Lösche beide Ordner, nicht die ZIP-Dateien, und mach die Schritte 4 und 5 noch einmal. Der Pfad muss beide Male genau gleich sein.</li>
-        <li>Direkt aus einer ZIP-Datei startet das Spiel nicht. Du musst beide erst entpacken.</li>
-        <li>Fehlt eine Datei wie <code>VCRUNTIME140.dll</code>, dann entpacke beide Teile noch einmal ganz.</li>
-        <li>Startet es gar nicht, erneuere den Treiber der Grafikkarte.</li>
+        <li>Bleibt der Download stehen, prüfe deine Internetverbindung und öffne das Startprogramm noch einmal. Was schon geladen ist, bleibt erhalten.</li>
+        <li>Startet das Spiel nicht, wähle im Startprogramm „Dateien prüfen“. Es lädt beschädigte oder fehlende Dateien neu.</li>
+        <li>Hilft das nicht, erneuere den Treiber der Grafikkarte.</li>
       </ul>
 
-      <h3>Spielstände</h3>
-      <p>Sie liegen unter <code>%LOCALAPPDATA%\Snowmachine\Saved\SaveGames</code>. Füge das in die Adresszeile des Explorers ein. Wer den Spielordner löscht, behält seine Spielstände.</p>
-      <p>Fang für die dritte Version eine neue Welt an. Welten aus der zweiten Version passen nicht zur neuen Stadt.</p>
+      <h3>Spielstände und Entfernen</h3>
+      <p>Das Spiel entfernst du in den Windows-Einstellungen unter „Apps“, „Installierte Apps“. Deine Spielstände bleiben dabei. Sie liegen unter <code>%LOCALAPPDATA%\Snowmachine\Saved\SaveGames</code>. Füge das in die Adresszeile des Explorers ein.</p>
+      <p>Hast du noch die zweite Version, kannst du ihren Ordner löschen. Fang für die dritte Version eine neue Welt an, Welten aus der zweiten passen nicht zur neuen Stadt.</p>
     </div>
 
     <div lang="en">
-      <p>There is no installer. You download two ZIP files and unpack <strong>both into the same place</strong>. That gives you one single folder, and you start the game in it.</p>
+      <p>You only download the launcher here. It fetches the game, checks every file and keeps it up to date later. You need no administrator rights and no account.</p>
       <ol class="schritte">
-        <li><div><p><strong>Make room.</strong> You need about <span data-wert="platz"></span> of free space. If you still have the second version, delete its folder <code>Snowmachine</code> first, so that nothing gets mixed up.</p></div></li>
-        <li><div><p><strong>Download both parts.</strong> First part 1, then part 2. Wait until both are completely loaded. Your browser may warn that a file is not commonly downloaded. You then have to choose to keep it. In the end these two files are in your “Downloads” folder (“Teil” is German for part):</p>
-          <p><code data-wert="datei-1">Snowmachine_Dritte_Version_Teil_1.zip</code><br><code data-wert="datei-2">Snowmachine_Dritte_Version_Teil_2.zip</code></p></div></li>
-        <li><div><p><strong>Compare the checksums.</strong> They show whether both files are complete and belong to this page. Open PowerShell in the folder with the ZIP files (right-click an empty spot, “Open in Terminal”), paste this line and press Enter:</p>
-          <code class="befehl" data-wert="befehl"></code>
-          <p>After a short while you see two long values next to “Hash”, first the one of part 1, then the one of part 2. They must be the same as the checksums <a href="#download">in the download box above</a>. Upper and lower case do not matter. If a value differs, delete that file and download it again. Do not start the game before that.</p></div></li>
-        <li><div><p><strong>Unpack part 1.</strong> Right-click the file with <code>Teil_1</code>, then “Extract All”. The window already shows a long path. Delete all of it and type this instead:</p>
-          <code class="befehl">C:\Games</code>
-          <p>Then choose “Extract” and wait until it is done. You can use another folder, but then use the same one for both parts.</p></div></li>
-        <li><div><p><strong>Unpack part 2 into the same place.</strong> Right-click the file with <code>Teil_2</code>, “Extract All”, delete the long path and type exactly the same again:</p>
-          <code class="befehl">C:\Games</code>
-          <p>The files of part 2 go into the folder <code>Snowmachine</code> that is already there from part 1. If Windows asks whether to merge the folders, say yes. You do not have to move anything.</p></div></li>
-        <li><div><p><strong>Check.</strong> Open <code>C:\Games</code>. There is now only one folder, called <code>Snowmachine</code>. Right-click it, “Properties”: the size must be about <span data-wert="entpackt"></span>. If it is much smaller, one part is missing.</p></div></li>
-        <li><div><p><strong>Start.</strong> Open the folder <code>Snowmachine</code> and in it <code>Snowmachine.exe</code>. Windows often shows only the name “Snowmachine”, with “Application” in the “Type” column. Next to it there is a folder with the same name. You do not have to open that one, but do not delete it. If a blue window appears, read the section below. The first start takes longer. The game asks for the language and proposes a graphics tier.</p>
-          <p>Once it runs, you can delete the two ZIP files.</p></div></li>
+        <li><div><p><strong>Get the launcher.</strong> Click <a href="#download">Download</a> above. Your browser may warn that the file is not commonly downloaded. That is true, it is new. You then have to choose to keep it.</p></div></li>
+        <li><div><p><strong>Open it.</strong> Open <code>SNOWMACHINE_Launcher.exe</code> in your “Downloads” folder. If a blue window appears, read the section below first.</p></div></li>
+        <li><div><p><strong>Click “Download”.</strong> The launcher proposes a folder, and you can choose another one. Then it downloads about <span data-wert="laden">3.4 GB</span>. You can pause or close it, and next time it goes on from there.</p></div></li>
+        <li><div><p><strong>Click “Play”.</strong> The game opens, and the first start takes longer. Later you open SNOWMACHINE with the icon on the desktop or in the Start menu.</p></div></li>
       </ol>
 
-      <div class="warnung">
+      <div class="warnung" id="windows-en">
         <h3>The blue Windows message</h3>
-        <p>On the first start Windows will probably say “Windows protected your PC”. The reason is that the game is not signed. A signature costs money and identifies the publisher, and this hobby project has none. Windows is not saying that the file is harmful, but it is not saying that it is harmless either.</p>
-        <p>Only go on if you downloaded both files from this page yourself and both checksums are right. Then choose “More info” and “Run anyway”.</p>
-        <p>On some computers “Smart App Control” blocks the game completely, without a button to continue. Do not turn it off for this. The game will then not run on that computer.</p>
+        <p>When you open it for the first time, Windows will probably say “Windows protected your PC” and call the publisher unknown. The reason is that the launcher is not signed. A signature costs money and identifies the publisher, and this hobby project has none. Windows is not saying that the file is harmful, but it is not saying that it is harmless either. The game itself is not signed either.</p>
+        <p>Only go on if you downloaded the file from this page yourself. Then choose “More info” and “Run anyway”.</p>
+        <div data-nur="launcher" hidden>
+          <p>Before that you can check whether it is exactly the file from this page. Open PowerShell in the “Downloads” folder (right-click an empty spot, “Open in Terminal”) and enter:</p>
+          <code class="befehl">Get-FileHash .\SNOWMACHINE_Launcher.exe | Format-List</code>
+          <p>The value next to “Hash” must be the same as the checksum <a href="#download">in the download box above</a>. Upper and lower case do not matter. If it differs, do not open the file and download it again.</p>
+        </div>
+        <p>On some computers “Smart App Control” blocks the launcher or the game completely, without a button to continue. Do not turn it off for this, and do not turn off your virus protection either. The game will then not run on that computer.</p>
       </div>
 
-      <h3>If it does not start</h3>
+      <h3>Updates</h3>
+      <p>When you open the launcher, it looks for a new version. If there is one, the button says “Update” and the size is shown with it. Only what has changed is downloaded, not the whole game. How much that is depends on the update. Without internet you can play what is already there.</p>
+
+      <h3>Space</h3>
+      <p>The game takes up <span data-wert="spiel">3.6 GB</span>. For a short time an update can need up to that much again, because the new files have to be checked completely before they replace the old ones. The launcher checks beforehand whether there is enough space.</p>
+      <p>If you already have the game from the two ZIP files, choose the folder <code>Snowmachine</code> that contains <code>Snowmachine.exe</code> in the launcher. It then only downloads what is missing.</p>
+
+      <h3>If it does not work</h3>
       <ul class="strich">
-        <li>Do you see two folders with names ending in <code>Teil_1</code> and <code>Teil_2</code>? Then Windows has unpacked each part on its own. Delete both folders, not the ZIP files, and do steps 4 and 5 again. The path must be exactly the same both times.</li>
-        <li>The game does not start from inside a ZIP file. You have to unpack both first.</li>
-        <li>If a file like <code>VCRUNTIME140.dll</code> is missing, unpack both parts completely once more.</li>
-        <li>If it does not start at all, update the driver of your graphics card.</li>
+        <li>If the download stops, check your internet connection and open the launcher again. What is already loaded is kept.</li>
+        <li>If the game does not start, choose “Check files” in the launcher. It downloads damaged or missing files again.</li>
+        <li>If that does not help, update the driver of your graphics card.</li>
       </ul>
 
-      <h3>Saves</h3>
-      <p>They are in <code>%LOCALAPPDATA%\Snowmachine\Saved\SaveGames</code>. Paste that into the address bar of Explorer. If you delete the game folder, your saves stay.</p>
-      <p>Start a new world for the third version. Worlds from the second version do not fit the new city.</p>
+      <h3>Saves and removing the game</h3>
+      <p>You remove the game in the Windows settings under “Apps”, “Installed apps”. Your saves stay. They are in <code>%LOCALAPPDATA%\Snowmachine\Saved\SaveGames</code>. Paste that into the address bar of Explorer.</p>
+      <p>If you still have the second version, you can delete its folder. Start a new world for the third version, because worlds from the second one do not fit the new city.</p>
     </div>
   </div>
 </section>
@@ -266,7 +291,7 @@
           <tr><th scope="row">Grafikkarte</th><td><span class="spaltenname">Geprüft: </span>RTX 5070 Ti mit 16 GB</td><td><span class="spaltenname">Schätzung: </span>ab GTX 1650 oder RX 580 mit 4 GB für „Niedrig“, ab RTX 3060 oder RX 7600 für „Hoch“, jeweils in Full HD</td></tr>
           <tr><th scope="row">Prozessor</th><td><span class="spaltenname">Geprüft: </span>Ryzen 7 9800X3D</td><td><span class="spaltenname">Schätzung: </span>mindestens vier Kerne</td></tr>
           <tr><th scope="row">Arbeitsspeicher</th><td><span class="spaltenname">Geprüft: </span>32 GB. Wie viel das Spiel davon braucht, ist für diese Version nicht gemessen</td><td><span class="spaltenname">Schätzung: </span>16 GB</td></tr>
-          <tr><th scope="row">Festplatte</th><td><span class="spaltenname">Geprüft: </span><span data-wert="entpackt"></span> für das Spiel</td><td><span class="spaltenname">Schätzung: </span>4 GB mit Spielständen, beim Laden und Entpacken etwa <span data-wert="platz"></span></td></tr>
+          <tr><th scope="row">Festplatte</th><td><span class="spaltenname">Geprüft: </span><span data-wert="spiel">3,6 GB</span> für das Spiel</td><td><span class="spaltenname">Schätzung: </span>4 GB mit Spielständen, bei einem Update für kurze Zeit bis zu 8 GB</td></tr>
         </tbody>
       </table>
       <table class="zahlen">
@@ -305,7 +330,7 @@
           <tr><th scope="row">Graphics card</th><td><span class="spaltenname">Tested: </span>RTX 5070 Ti with 16 GB</td><td><span class="spaltenname">Estimate: </span>GTX 1650 or RX 580 with 4 GB and up for “Low”, RTX 3060 or RX 7600 and up for “High”, both in Full HD</td></tr>
           <tr><th scope="row">Processor</th><td><span class="spaltenname">Tested: </span>Ryzen 7 9800X3D</td><td><span class="spaltenname">Estimate: </span>at least four cores</td></tr>
           <tr><th scope="row">Memory</th><td><span class="spaltenname">Tested: </span>32 GB. How much of it the game needs has not been measured for this version</td><td><span class="spaltenname">Estimate: </span>16 GB</td></tr>
-          <tr><th scope="row">Disk</th><td><span class="spaltenname">Tested: </span><span data-wert="entpackt"></span> for the game</td><td><span class="spaltenname">Estimate: </span>4 GB with saves, about <span data-wert="platz"></span> while downloading and unpacking</td></tr>
+          <tr><th scope="row">Disk</th><td><span class="spaltenname">Tested: </span><span data-wert="spiel">3.6 GB</span> for the game</td><td><span class="spaltenname">Estimate: </span>4 GB with saves, up to 8 GB for a short time during an update</td></tr>
         </tbody>
       </table>
       <table class="zahlen">
@@ -342,7 +367,7 @@
   <div class="spalte">
     <div lang="de">
       <p>Eine Person ist Gastgeber. Ihre Welt läuft auf ihrem Rechner und wird dort gespeichert, bis zu drei andere treten bei. Dazu gibt der Gastgeber einen Code weiter, den das Spiel ihm zeigt. Ihr braucht keine IP-Adresse, kein Zusatzprogramm und kein Konto.</p>
-      <p><strong>Alle brauchen dieselbe Version.</strong> Die zweite und die dritte Version können nicht zusammen spielen.</p>
+      <p><strong>Alle brauchen dieselbe Version.</strong> Das Startprogramm hält sie aktuell: Öffnet es vor dem Spielen alle einmal, und ladet das Update, wenn eines da ist. Wer das Spiel aus den ZIP-Dateien hat, muss selbst darauf achten. Die zweite und die dritte Version können nicht zusammen spielen.</p>
       <p><strong>Geprüft ist das nur mit zwei Spielen auf demselben PC.</strong> Dort klappten mit dem Testprogramm in New Morrow Bäume fällen, bauen, kämpfen, zu zweit Motorschlitten fahren, sichern, laden und wiederkommen. Zwischen zwei Internetanschlüssen und mit drei oder vier Personen hat es noch niemand ausprobiert, auch nicht die Reise aus den Alpen in die Stadt.</p>
       <div class="rollen">
         <div>
@@ -365,7 +390,7 @@
       <h3>Wenn es nicht klappt</h3>
       <ul class="strich">
         <li>Ist die Welt des Gastgebers noch offen? Jedes Mal, wenn er sie neu öffnet, gilt ein neuer Code.</li>
-        <li>Haben alle dieselbe Version? Sie steht im Hauptmenü.</li>
+        <li>Haben alle dieselbe Version? Sie steht im Hauptmenü. Wenn nicht: Spiel schließen, Startprogramm öffnen, Update laden.</li>
         <li>Manche Internetanschlüsse lassen keine direkte Verbindung zu, vor allem im Mobilfunk. Dann soll jemand anderes Gastgeber sein. Hilft das auch nicht, geht es zwischen euren Anschlüssen nicht.</li>
       </ul>
       <h3>Gut zu wissen</h3>
@@ -374,7 +399,7 @@
 
     <div lang="en">
       <p>One person hosts. The world runs on that person’s computer and is saved there, and up to three others join. To do this the host passes on a code that the game shows. You need no IP address, no extra program and no account.</p>
-      <p><strong>Everyone needs the same version.</strong> The second and the third version cannot play together.</p>
+      <p><strong>Everyone needs the same version.</strong> The launcher keeps it up to date: before you play, everyone should open it once and load the update if there is one. Anyone who has the game from the ZIP files has to take care of this themselves. The second and the third version cannot play together.</p>
       <p><strong>This has only been tested with two games on the same PC.</strong> There, with the test program in New Morrow, felling trees, building, fighting, riding a snowmobile together, saving, loading and coming back all worked. Nobody has tried it between two internet connections or with three or four people yet, nor the journey from the Alps to the city together.</p>
       <div class="rollen">
         <div>
@@ -397,7 +422,7 @@
       <h3>If it does not work</h3>
       <ul class="strich">
         <li>Is the host’s world still open? Every time the host opens it again, there is a new code.</li>
-        <li>Does everyone have the same version? The main menu shows it.</li>
+        <li>Does everyone have the same version? The main menu shows it. If not: close the game, open the launcher, load the update.</li>
         <li>Some internet connections do not allow a direct link, above all mobile ones. Then somebody else should host. If that does not help either, it does not work between your connections.</li>
       </ul>
       <h3>Good to know</h3>
@@ -411,6 +436,7 @@
   <h2><b>F</b> <span lang="de">Bekannte Fehler</span><span lang="en">Known faults</span></h2>
   <div class="spalte">
     <ul class="strich" lang="de">
+      <li><strong>Das Startprogramm ist neu.</strong> Es lief bisher nur auf einem PC. Macht es Ärger, nimm die zwei ZIP-Dateien, sie stehen <a href="#download">beim Download</a> unter „Ohne Startprogramm“.</li>
       <li><strong>Manche Häuser sind am Tag innen fast schwarz.</strong> Nimm die Lampe (F) oder eine Fackel.</li>
       <li><strong>Einige Maschinen sind wohl zu stark.</strong> Zwei Arten haben den automatischen Testspieler in rund zehn Sekunden besiegt. Auf „Leicht“ ist es einfacher. Der Gastgeber kann das auch mitten im Spiel ändern.</li>
       <li>Beschädigte Bauteile auszubessern hat in keinem Test geklappt.</li>
@@ -424,6 +450,7 @@
       <li>Bei schnellem Drehen verwischt das Bild. Abschalten lässt sich das unter Einstellungen, Grafik, Bewegungsunschärfe.</li>
     </ul>
     <ul class="strich" lang="en">
+      <li><strong>The launcher is new.</strong> So far it has only run on one PC. If it causes trouble, use the two ZIP files. They are in the <a href="#download">download box</a> under “Without the launcher”.</li>
       <li><strong>Some houses are almost black inside by day.</strong> Use the lamp (F) or a torch.</li>
       <li><strong>Some machines are probably too strong.</strong> Two kinds beat the automatic test player in about ten seconds. “Easy” makes it simpler. The host can also change this during the game.</li>
       <li>Repairing damaged building parts did not work in any test.</li>
@@ -447,7 +474,7 @@
       <p>Diese Version hat noch kein Mensch ganz durchgespielt. Das meiste hat ein automatischer Testspieler geprüft, alles auf einem PC.</p>
       <h3>Geprüft</h3>
       <ul class="strich">
-        <li>Mit dem Programm zum Herunterladen, vor dem letzten Verpacken: Start, Menü, laden, beenden. Kurz davor, vor zwei letzten Reparaturen, auch neues Spiel, die ersten Schritte in der Hütte und sichern.</li>
+        <li>Mit dem Spiel zum Herunterladen, vor dem letzten Verpacken: Start, Menü, laden, beenden. Kurz davor, vor zwei letzten Reparaturen, auch neues Spiel, die ersten Schritte in der Hütte und sichern.</li>
         <li>Mit dem Testprogramm derselben Version: zu zweit spielen auf einem PC, 14 der 17 Filme öffnen, dazu Karte, Bauen und Tagebuch in New Morrow.</li>
         <li>Mit dem Testprogramm und demselben Spielinhalt: die ganze Einführung, von der Hütte bis in die Stadt, ohne hängen zu bleiben. Ein automatischer Spieler, die Filme abgekürzt.</li>
         <li>Mit einer Testfassung wurde eine der sechs Wettermaschinen ganz abgestellt, dabei hörte der Sturm auf. Der Testspieler stand dafür schon am ersten Griff. Bei vier weiteren ist nur die Treppe geprüft.</li>
@@ -458,17 +485,17 @@
         <li>Die riesigen Maschinen auf der neuen Karte.</li>
         <li>Der Weg zu Fuß bis zu den Wettermaschinen, die Kämpfe dort und der Aufzug zu der Maschine auf dem Dach eines Hochhauses.</li>
         <li>Zusammen spielen über das Internet, zu dritt oder zu viert, und die gemeinsame Reise in die Stadt.</li>
-        <li>Der Ton mit dem Ohr, Gamepads und jeder andere Rechner.</li>
+        <li>Der Ton mit dem Ohr, Gamepads und jeder andere Rechner, auch für das Startprogramm.</li>
       </ul>
       <h3>Wenn dir etwas auffällt</h3>
       <p>Hast du den Link von jemandem bekommen, sag es dieser Person. Hilfreich sind: wo du warst, was du gerade getan hast, was passiert ist und welche Grafikkarte du hast.</p>
-      <p>Kommt eine neue Version, steht sie auf dieser Seite. Zum gemeinsamen Spielen müssen dann alle wechseln.</p>
+      <p>Kommt eine neue Version, zeigt das Startprogramm sie beim nächsten Öffnen an. Zum gemeinsamen Spielen müssen dann alle das Update laden.</p>
     </div>
     <div lang="en">
       <p>No person has played this version all the way through yet. Most of it was tested by an automatic test player, all of it on one PC.</p>
       <h3>Tested</h3>
       <ul class="strich">
-        <li>With the program for download, before it was packed for the last time: start, menu, loading, quitting. Shortly before that, before two last repairs, also new game, the first steps in the cabin and saving.</li>
+        <li>With the game for download, before it was packed for the last time: start, menu, loading, quitting. Shortly before that, before two last repairs, also new game, the first steps in the cabin and saving.</li>
         <li>With the test program of the same version: playing with two on one PC, opening 14 of the 17 films, and map, building and journal in New Morrow.</li>
         <li>With the test program and the same game content: the whole introduction, from the cabin to the city, without getting stuck. An automatic player, films cut short.</li>
         <li>With a test build, one of the six weather machines was shut down completely, and the storm stopped. The test player was placed at the first lever for this. For four others only the stairs have been tested.</li>
@@ -479,18 +506,18 @@
         <li>The huge machines on the new map.</li>
         <li>The way on foot to the weather machines, the fights there, and the lift to the machine on the roof of a tall building.</li>
         <li>Playing together over the internet, with three or four people, and the journey to the city together.</li>
-        <li>The sound by ear, gamepads and any other computer.</li>
+        <li>The sound by ear, gamepads and any other computer, for the launcher too.</li>
       </ul>
       <h3>If you notice something</h3>
       <p>If somebody gave you the link, tell that person. It helps to know where you were, what you were doing, what happened and what graphics card you have.</p>
-      <p>When there is a new version, it will be on this page. To play together, everyone then has to change over.</p>
+      <p>When there is a new version, the launcher shows it the next time you open it. To play together, everyone then has to load the update.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <p lang="de">Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besuche. Nur wenn du die Sprache umschaltest, merkt sich dein Browser die Wahl auf deinem Gerät. Der Film wird erst geladen, wenn du darauf klickst. Im Netz liegen Seite, Film und Spieldateien bei GitHub. GitHub sieht dabei wie jeder Anbieter deine IP-Adresse.</p>
-  <p lang="en">This page loads nothing from other servers, sets no cookies and does not count visits. Only when you switch the language does your browser remember the choice on your device. The film is only loaded when you click it. On the internet, the page, the film and the game files are hosted by GitHub. Like any host, GitHub sees your IP address.</p>
+  <p lang="de">Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besuche. Nur wenn du die Sprache umschaltest, merkt sich dein Browser die Wahl auf deinem Gerät. Der Film wird erst geladen, wenn du darauf klickst. Im Netz liegen Seite, Film, Startprogramm und Spieldateien bei GitHub. Auch das Startprogramm holt alles von dort, ohne Anmeldung und ohne Statistik. GitHub sieht dabei wie jeder Anbieter deine IP-Adresse.</p>
+  <p lang="en">This page loads nothing from other servers, sets no cookies and does not count visits. Only when you switch the language does your browser remember the choice on your device. The film is only loaded when you click it. On the internet, the page, the film, the launcher and the game files are hosted by GitHub. The launcher also fetches everything from there, without an account and without statistics. Like any host, GitHub sees your IP address.</p>
   <p lang="de">SNOWMACHINE verwendet die Unreal® Engine. Unreal® ist eine Marke oder eingetragene Marke von Epic Games, Inc. in den USA und anderen Ländern. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. Alle Rechte vorbehalten.</p>
   <p lang="en">SNOWMACHINE uses the Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p>
 </footer>

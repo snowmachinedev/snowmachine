@@ -1,4 +1,4 @@
-/* Sprache umschalten, die Angaben aus download.js eintragen und den Eröffnungsfilm laden, aber erst nach einem Klick.
+/* Sprache umschalten, die Angaben aus start/spiel.json und download.js eintragen und den Eröffnungsfilm laden, aber erst nach einem Klick.
    Gesendet wird nichts, und alles kommt aus dem Ordner dieser Seite. */
 (function () {
   "use strict";
@@ -8,22 +8,8 @@
   var data = window.SNOWMACHINE_DOWNLOAD || {};
 
   var words = {
-    de: {
-      title: "SNOWMACHINE für Windows 11 herunterladen",
-      button: "Teil {n} herunterladen",
-      offline: "Noch nicht online",
-      offlineNote: "Die beiden Dateien sind noch nicht im Netz. Sobald sie es sind, stehen hier zwei Knöpfe zum Herunterladen.",
-      zip: "ZIP-Datei {n} von {m}, Größe {s}",
-      unknown: "noch offen"
-    },
-    en: {
-      title: "Download SNOWMACHINE for Windows 11",
-      button: "Download part {n}",
-      offline: "Not online yet",
-      offlineNote: "The two files are not on the internet yet. Once they are, two download buttons will appear here.",
-      zip: "ZIP file {n} of {m}, size {s}",
-      unknown: "not known yet"
-    }
+    de: { title: "SNOWMACHINE für Windows 11 herunterladen", unknown: "noch offen" },
+    en: { title: "Download SNOWMACHINE for Windows 11", unknown: "not known yet" }
   };
 
   function each(selector, run) {
@@ -37,7 +23,8 @@
   /* Windows zählt 1 GB als 1024 x 1024 x 1024 Bytes, die Seite ebenso. */
   function size(bytes, lang) {
     if (!bytes) { return words[lang].unknown; }
-    var text = (bytes / 1073741824).toFixed(1) + " GB";
+    var text = bytes >= 1073741824 ? (bytes / 1073741824).toFixed(1) + " GB"
+      : bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.ceil(bytes / 1024) + " KB";
     return lang === "de" ? text.replace(".", ",") : text;
   }
 
@@ -54,64 +41,52 @@
     return value || "";
   }
 
-  /* Liegt die Seite auf GitHub Pages, gehören zu ihr die Dateien des neuesten Eintrags unter "Releases" desselben Projekts. */
-  function besideThisPage(name) {
-    var owner = /^([a-z0-9-]+)\.github\.io$/i.exec(window.location.hostname);
-    if (!owner || !name) { return ""; }
-    var project = window.location.pathname.split("/")[1];
-    if (!project || /\.html?$/i.test(project)) { project = window.location.hostname; }
-    return "https://github.com/" + owner[1] + "/" + project + "/releases/latest/download/" + encodeURIComponent(name);
-  }
-
   var parts = Array.isArray(data.dateien) ? data.dateien : [];
 
-  function address(part) {
-    var url = String(part.url || "").trim() || besideThisPage(part.datei);
-    /* Erlaubt sind Webadressen und Dateien neben dieser Seite, sonst nichts. */
-    return /^https?:\/\/\S+$/i.test(url) || !/[:\s]/.test(url) ? url : "";
+  function sum(list, field) {
+    return Array.isArray(list) ? list.reduce(function (all, item) { return all + (Number(item[field]) || 0); }, 0) : 0;
   }
 
-  function complete(part) {
-    return part.bytes > 0 && /^[0-9a-f]{64}$/i.test(part.sha256 || "") && address(part) !== "";
-  }
+  /* start/spiel.json beschreibt die neueste Version, die das Startprogramm lädt. Ohne sie gelten die Angaben aus download.js. */
+  var game = {};
 
   function fill(lang) {
     var word = words[lang];
-    /* Ein Teil allein nützt niemandem: Die Knöpfe kommen erst, wenn beide Teile vollständig eingetragen sind. */
-    var online = parts.length > 0 && parts.every(complete);
-    var all = parts.length > 0 && parts.every(function (part) { return part.bytes > 0; })
-      ? parts.reduce(function (sum, part) { return sum + part.bytes; }, 0) : 0;
-    /* Die ZIP-Dateien sind fast so groß wie das entpackte Spiel. Fehlt ihre Größe noch, wird damit geschätzt. */
-    var room = data.entpackt ? (all || data.entpackt) + data.entpackt : 0;
+    var zips = sum(parts, "bytes");
+    var launcher = game.launcher || {};
+    var known = launcher.bytes > 0 && /^[0-9a-f]{64}$/i.test(launcher.sha256 || "");
 
-    put("version", pick(data.version, lang) || word.unknown);
-    put("datum", date(data.datum, lang));
-    put("groesse", size(all, lang));
-    put("entpackt", size(data.entpackt, lang));
-    put("platz", room ? String(Math.ceil(room / 1073741824)) + " GB" : word.unknown);
+    put("version", pick(game.name || data.version, lang) || word.unknown);
+    put("datum", date(game.datum || data.datum, lang));
+    put("laden", size(sum(game.eintraege, "laenge") || zips, lang));
+    put("spiel", size(game.bytes || data.entpackt, lang));
+    put("launcher-groesse", size(launcher.bytes, lang));
+    put("launcher-sha256", launcher.sha256 || word.unknown);
+    each('[data-nur="launcher"]', function (node) { node.hidden = !known; });
+
+    put("zip-version", pick(data.version, lang) || word.unknown);
+    put("zip-datum", date(data.datum, lang));
+    put("zip-platz", String(Math.ceil((zips + data.entpackt) / 1073741824)) + " GB");
     put("befehl", "Get-FileHash " + parts.map(function (part) { return ".\\" + part.datei; }).join(", ") + " | Format-List");
-
     parts.forEach(function (part, index) {
       var number = String(index + 1);
-      put("datei-" + number, part.datei || word.unknown);
-      put("groesse-" + number, size(part.bytes, lang));
-      put("sha256-" + number, part.sha256 || word.unknown);
+      put("zip-groesse-" + number, size(part.bytes, lang));
+      put("zip-sha256-" + number, part.sha256 || word.unknown);
+      each('[data-teil="' + number + '"]', function (link) { link.href = part.url; });
     });
+  }
 
-    each("[data-teil]", function (link) {
-      var number = link.getAttribute("data-teil");
-      var part = parts[Number(number) - 1];
-      link.hidden = !online || !part;
-      if (link.hidden) { link.removeAttribute("href"); return; }
-      link.href = address(part);
-      link.textContent = word.button.replace("{n}", number);
-      var line = document.createElement("span");
-      line.textContent = word.zip.replace("{n}", number).replace("{m}", String(parts.length)).replace("{s}", size(part.bytes, lang));
-      link.appendChild(line);
-    });
-    document.getElementById("knopf-aus").hidden = online;
-    document.getElementById("knopf-aus-titel").textContent = word.offline;
-    document.getElementById("knopf-aus-text").textContent = word.offlineNote;
+  /* Klappt das Laden nicht, bleibt alles, wie es ist. Der Knopf hängt nicht davon ab. */
+  function ask() {
+    if (!window.fetch) { return; }
+    window.fetch("start/spiel.json").then(function (answer) {
+      if (!answer.ok) { throw new Error("HTTP " + answer.status); }
+      return answer.json();
+    }).then(function (found) {
+      if (!found || found.format !== 1) { return; }
+      game = found;
+      fill(root.lang);
+    }).catch(function () { /* siehe oben */ });
   }
 
   function show(lang, keep) {
@@ -322,4 +297,5 @@
   root.classList.add("mit-js");
   show(first(), false);
   filmStart();
+  ask();
 })();
